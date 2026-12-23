@@ -1,0 +1,64 @@
+import { useEffect, useState } from 'react';
+import { Toaster } from 'sonner';
+import { ensureSeeded } from '@/database/seed';
+import { BrandLogo, DeveloperCredit } from '@/components/branding/BrandLogo';
+import { BRAND } from '@/config/brand';
+import { AppRouter } from './router';
+
+export function App() {
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    ensureSeeded()
+      .then(() => {
+        if (active) setReady(true);
+      })
+      .catch((err: unknown) => {
+        console.error('Database initialization error:', err);
+        if (active) setError(err instanceof Error ? err.message : 'Failed to initialize local IndexedDB.');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6 text-center space-y-4">
+        <BrandLogo size="lg" showText subtitle={BRAND.fullName} />
+        <div className="max-w-md rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          <div className="font-semibold">Local Storage Error</div>
+          <p className="mt-1 text-xs">{error}</p>
+        </div>
+        <DeveloperCredit />
+      </div>
+    );
+  }
+
+  if (!ready) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6 text-center space-y-5">
+        <BrandLogo size="lg" showText subtitle={BRAND.tagline} />
+        <div className="flex flex-col items-center gap-2">
+          <div className="h-1.5 w-48 rounded-full bg-secondary overflow-hidden">
+            <div className="h-full w-1/2 bg-primary rounded-full animate-pulse" />
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Initializing local IndexedDB workspace &amp; demonstration records...
+          </p>
+        </div>
+        <DeveloperCredit />
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <AppRouter />
+      <Toaster position="top-right" richColors closeButton />
+    </>
+  );
+}
+export default App;

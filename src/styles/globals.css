@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Exact Light Theme Palette */
+    --background: 230 43% 97%;           /* #F5F6FB */
+    --foreground: 227 32% 20%;           /* #222942 */
+    --surface: 0 0% 100%;                /* #FFFFFF */
+    --surface-secondary: 227 42% 95%;    /* #ECEFF8 */
+    --surface-elevated: 0 0% 100%;       /* #FFFFFF */
+
+    --card: 0 0% 100%;                   /* #FFFFFF */
+    --card-foreground: 227 32% 20%;      /* #222942 */
+    --popover: 0 0% 100%;
+    --popover-foreground: 227 32% 20%;
+
+    --primary: 244 53% 53%;              /* #4F46C8 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 227 42% 95%;            /* #ECEFF8 */
+    --secondary-foreground: 227 32% 20%;
+    --accent: 244 65% 94%;               /* #E8E7FA */
+    --accent-foreground: 244 53% 43%;
+    --muted: 227 42% 95%;
+    --muted-foreground: 220 15% 51%;     /* #707D94 */
+
+    --destructive: 0 72% 51%;            /* #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 31% 91%;               /* #DFE3EF */
+    --input: 225 31% 88%;
+    --ring: 244 53% 53%;
+
+    --sidebar-bg: 231 37% 17%;           /* #1B203B Deep Technology Navy */
+    --sidebar-fg: 228 45% 95%;
+    --sidebar-muted: 224 22% 70%;
+    --sidebar-border: 229 28% 25%;
+    --sidebar-active: 244 53% 53%;
+  }
+
+  .dark {
+    /* Exact Dark Theme Palette */
+    --background: 229 35% 10%;           /* #101321 */
+    --foreground: 231 53% 96%;           /* #F1F3FB */
+    --surface: 227 32% 17%;              /* #1D2338 */
+    --surface-secondary: 227 29% 14%;    /* #171C30 */
+    --surface-elevated: 227 29% 22%;     /* #282F48 */
+
+    --card: 227 32% 17%;                 /* #1D2338 */
+    --card-foreground: 231 53% 96%;      /* #F1F3FB */
+    --popover: 227 29% 22%;              /* #282F48 */
+    --popover-foreground: 231 53% 96%;
+
+    --primary: 244 100% 80%;             /* #A29BFF */
+    --primary-foreground: 229 35% 10%;
+    --secondary: 227 29% 22%;            /* #282F48 */
+    --secondary-foreground: 231 53% 96%;
+    --accent: 244 35% 26%;
+    --accent-foreground: 244 100% 85%;
+    --muted: 227 29% 22%;
+    --muted-foreground: 223 22% 65%;     /* #929EBB */
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 223 26% 27%;               /* #343E58 */
+    --input: 223 26% 30%;
+    --ring: 244 100% 80%;
+
+    --sidebar-bg: 227 35% 14%;           /* #171C30 */
+    --sidebar-fg: 231 53% 96%;
+    --sidebar-muted: 222 28% 72%;
+    --sidebar-border: 223 26% 25%;
+    --sidebar-active: 244 65% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Print styles for A4 documents */
+@media print {
+  body {
+    background: white !important;
+    color: #1b203b !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
