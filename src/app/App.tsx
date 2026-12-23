@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Toaster } from 'sonner';
 import { ensureSeeded } from '@/database/seed';
+import { clearAllTables } from '@/database/backup';
 import { BrandLogo, DeveloperCredit } from '@/components/branding/BrandLogo';
 import { BRAND } from '@/config/brand';
 import { AppRouter } from './router';
@@ -28,9 +29,32 @@ export function App() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6 text-center space-y-4">
         <BrandLogo size="lg" showText subtitle={BRAND.fullName} />
-        <div className="max-w-md rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          <div className="font-semibold">Local Storage Error</div>
-          <p className="mt-1 text-xs">{error}</p>
+        <div className="max-w-md rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 space-y-3">
+          <div>
+            <div className="font-semibold">Local Storage Error</div>
+            <p className="mt-1 text-xs">{error}</p>
+          </div>
+          <div className="flex justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="rounded-md border border-red-300 bg-white px-3 py-1.5 text-xs font-medium text-red-800 hover:bg-red-100"
+            >
+              Retry
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                setError(null);
+                await clearAllTables();
+                await ensureSeeded(true);
+                setReady(true);
+              }}
+              className="rounded-md bg-red-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-800"
+            >
+              Reset Local Demo DB
+            </button>
+          </div>
         </div>
         <DeveloperCredit />
       </div>

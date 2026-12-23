@@ -73,7 +73,19 @@ function randInt(min: number, max: number): number {
   return Math.floor(rand() * (max - min + 1)) + min;
 }
 
+let activeSeedPromise: Promise<void> | null = null;
+
 export async function ensureSeeded(force = false): Promise<void> {
+  if (activeSeedPromise) {
+    return activeSeedPromise;
+  }
+  activeSeedPromise = runSeed(force).finally(() => {
+    activeSeedPromise = null;
+  });
+  return activeSeedPromise;
+}
+
+async function runSeed(force = false): Promise<void> {
   const existingBranches = await db.branches.count();
   if (existingBranches > 0 && !force) return;
 
@@ -1446,8 +1458,11 @@ export async function ensureSeeded(force = false): Promise<void> {
     { id: generateId(), dedupeKey: 'seed-timesheets', title: 'Submitted Timesheets Pending Approval', message: 'Review team hours for billing eligibility.', category: 'Workforce', severity: 'info', targetRoute: '/timesheets', read: false, createdAt: ts, updatedAt: ts },
   ];
 
-  // Persist everything in bulk
+  // Persist everything in bulk (guarded atomically inside the transaction)
   await db.transaction('rw', db.tables, async () => {
+    if (!force && (await db.branches.count()) > 0) {
+      return;
+    }
     await db.branches.bulkPut(branches);
     await db.departments.bulkPut(departments);
     await db.teams.bulkPut(teams);

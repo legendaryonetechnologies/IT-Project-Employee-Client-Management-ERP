@@ -101,7 +101,7 @@ export function ApplicationShell() {
   const visibleGroups = NAVIGATION_GROUPS.filter((g) => role.allowedGroups.includes(g.id));
 
   const renderSidebarContent = (isMobile = false) => (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-fg select-none">
+    <div className="flex h-full flex-col bg-sidebar text-slate-100 select-none">
       {/* Brand header */}
       <div
         className={cn(
@@ -234,7 +234,7 @@ export function ApplicationShell() {
                             'flex items-center justify-between gap-2 rounded-md px-2.5 py-[6.5px] text-[12.5px] font-medium transition-colors duration-150',
                             isActive
                               ? 'bg-sidebar-active text-white shadow-sm'
-                              : 'text-sidebar-fg/80 hover:bg-white/10 hover:text-white'
+                              : 'text-slate-200 hover:bg-white/10 hover:text-white'
                           )
                         }
                       >
